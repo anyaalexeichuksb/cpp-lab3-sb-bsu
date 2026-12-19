@@ -8,13 +8,23 @@ int main() {
 
     if (k <= 0) {
         cout << "No numbers to sum. Total sum is 0." << endl;
-    } else {
+    }
+    else {
         do {
             cout << "Enter integer nr. " << i << ": ";
             cin >> number;
+
+            while (cin.fail()) {
+                cin.clear(); // clear error flag
+                cin.ignore(1000, '\n'); // discard invalid input
+                cout << "Invalid input. Please enter an integer: ";
+                cin >> number;
+            }
+
             sum_k += number;
             i++;
         } while (i <= k);
+
         cout << "The total sum of " << k << " integers is: " << sum_k << endl;
     }
 
